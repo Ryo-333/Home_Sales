@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCollections } from "@/lib/store";
 import type { SavedName } from "@/lib/types";
 import { ScoreRing } from "@/components/ScoreRing";
+import { exportCSV, exportImageCard, exportJSON, exportMarkdown } from "@/lib/export";
 
 export default function FavoritesPage() {
   const { collections, removeName, updateName, createCollection, deleteCollection } = useCollections();
@@ -58,6 +59,15 @@ export default function FavoritesPage() {
           </span>
         </div>
 
+        {active && active.names.length > 0 && (
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
+            <span style={{ color: "var(--text-dim)", fontSize: "0.85rem", alignSelf: "center" }}>Export:</span>
+            <button className="btn btn-sm" onClick={() => exportCSV(active)}>CSV</button>
+            <button className="btn btn-sm" onClick={() => exportMarkdown(active)}>Markdown</button>
+            <button className="btn btn-sm" onClick={() => exportJSON(active)}>JSON</button>
+          </div>
+        )}
+
         {compared.length >= 2 && (
           <div className="card" style={{ marginBottom: 22, overflowX: "auto" }}>
             <h3>Side-by-side</h3>
@@ -102,10 +112,16 @@ export default function FavoritesPage() {
                     onBlur={(e) => updateName(active.id, n.id, { note: e.target.value })}
                   />
                 </div>
-                <div className="actions">
+                <div className="actions" style={{ flexWrap: "wrap" }}>
                   <button className="btn btn-sm" data-on={compare.includes(n.id)} onClick={() => toggleCompare(n.id)}>
                     {compare.includes(n.id) ? "✓ Comparing" : "⇄ Compare"}
                   </button>
+                  <button className="btn btn-sm" onClick={() => exportImageCard(n)} title="Download share card (PNG)">
+                    🖼 Card
+                  </button>
+                  <a className="btn btn-sm" href={`/builder?name=${encodeURIComponent(n.name)}`} title="Build a full character from this name">
+                    ⚒ Character
+                  </a>
                   <button className="btn btn-sm btn-ghost" onClick={() => removeName(active.id, n.id)}>
                     Remove
                   </button>

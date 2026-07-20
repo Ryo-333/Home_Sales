@@ -6,8 +6,11 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
   { href: "/generate", label: "Studio" },
+  { href: "/inspiration", label: "Inspiration" },
+  { href: "/chat", label: "Expert" },
+  { href: "/baby", label: "Baby" },
+  { href: "/builder", label: "Builder" },
   { href: "/favorites", label: "Favorites" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/settings", label: "Settings" },
 ];
 

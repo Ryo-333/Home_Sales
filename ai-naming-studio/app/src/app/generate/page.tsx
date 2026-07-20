@@ -25,6 +25,8 @@ function Studio() {
   useEffect(() => {
     const p = params.get("prompt");
     if (p) setPrompt(p);
+    const c = params.get("category");
+    if (c && (CATEGORIES as readonly string[]).includes(c)) setCategory(c);
   }, [params]);
 
   const toggleStyle = (s: string) =>

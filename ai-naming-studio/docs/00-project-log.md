@@ -22,3 +22,19 @@ you want changed and the docs/code will be updated.
 
 - PRD, personas, IA, DB schema, AI prompt architecture, testing/deployment/growth plans written (docs 02–04).
 - MVP web app scaffolded in `app/` (Next.js): generator with categories/filters, name explanations + match scores, favorites/collections (local-first), settings with BYO keys, dark/light themes, demo mode with curated dataset.
+
+## 2026-07-20 — Phase 4 (first pass)
+
+Shipped everything buildable without external accounts:
+
+- **Inspiration Mode** (`/inspiration`): infinite swipe deck — drag/arrow-key left to pass, right to save, tap to flip details; auto-refills from the generate API.
+- **AI Chat expert** (`/chat`): conversational naming expert with clarifying-question behavior; demo-mode scripted flow when no key.
+- **Baby Mode** (`/baby`): deterministic offline analysis — first/middle/last rhythm & flow, rhyme and alliteration checks, monogram (initials) safety check, likely-nickname derivation, sibling-set compatibility.
+- **Character Builder** (`/builder`): name → full sheet (appearance, personality, backstory, arc, dialogue examples, combat, relationships, alignment, power level, portrait prompt) via `/api/character`, with Markdown copy/download; reachable from any saved name.
+- **Exports** on Favorites: CSV, Markdown, JSON per collection + 1080×1350 PNG share card per name (canvas-rendered).
+- **Programmatic SEO**: 21 static `/generators/[category]` pages with samples, metadata, and cross-links.
+
+**Deferred until credentials exist (need stakeholder to provision):**
+- Supabase project (auth + cloud sync of collections) — schema is ready in docs/03.
+- Stripe account (subscriptions/lifetime/credit packs).
+- Deploy target (Vercel) + production AI provider key.

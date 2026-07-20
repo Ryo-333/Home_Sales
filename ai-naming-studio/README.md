@@ -2,7 +2,7 @@
 
 A premium AI-powered naming platform for parents, writers, game developers, and worldbuilders — generate names for babies, characters, pets, kingdoms, spaceships, and brands, with meaning, origin, pronunciation, and the story behind every name.
 
-> **Status:** Phase 1 (Research) complete — awaiting stakeholder approval of foundational decisions before Phase 2 (PRD, architecture, design) and Phase 3 (build).
+> **Status:** Phases 1–4 (research → PRD/architecture → MVP → power features) built and verified. Remaining for launch: Supabase auth/sync, Stripe billing, and deployment — blocked on account credentials (see docs/00-project-log.md).
 >
 > This project lives in a subdirectory so it can be lifted into its own `ai-naming-studio` repository unchanged. (Repo creation was blocked for the current GitHub integration; see docs/00-project-log.md.)
 
